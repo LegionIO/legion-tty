@@ -30,7 +30,7 @@ module Legion
           @name.length + 3
         end
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
         def handle_key(key)
           return handle_paste(key[:paste]) if key.is_a?(Hash) && key.key?(:paste)
 
@@ -77,7 +77,6 @@ module Legion
             :pass
           end
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
 
         def render_line(width:)
           avail = [width - prompt_plain_length, 1].max

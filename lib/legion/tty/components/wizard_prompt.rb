@@ -44,11 +44,10 @@ module Legion
           @prompt.ask(question, default: default)
         end
 
-        # rubocop:disable Naming/PredicateMethod
+        # rubocop:disable-next Naming/PredicateMethod
         def confirm(question)
           @prompt.yes?(question)
         end
-        # rubocop:enable Naming/PredicateMethod
 
         def select_from(question, choices)
           @prompt.select(question, choices)

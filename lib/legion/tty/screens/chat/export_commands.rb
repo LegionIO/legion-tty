@@ -77,7 +77,7 @@ module Legion
             File.write(path, ::YAML.dump(data))
           end
 
-          # rubocop:disable Metrics/MethodLength, Metrics/AbcSize
+          # rubocop:disable-next Metrics/MethodLength, Metrics/AbcSize
           def export_html(path)
             lines = [
               '<!DOCTYPE html><html><head>',
@@ -106,13 +106,12 @@ module Legion
             lines << '</body></html>'
             File.write(path, lines.join("\n"))
           end
-          # rubocop:enable Metrics/MethodLength, Metrics/AbcSize
 
           def escape_html(text)
             text.gsub('&', '&amp;').gsub('<', '&lt;').gsub('>', '&gt;').gsub('"', '&quot;')
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_bookmark
             require 'fileutils'
             if @pinned_messages.empty?
@@ -137,7 +136,6 @@ module Legion
             @message_stream.add_message(role: :system, content: "Bookmark export failed: #{e.message}")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_tee(input)
             arg = input.split(nil, 2)[1]

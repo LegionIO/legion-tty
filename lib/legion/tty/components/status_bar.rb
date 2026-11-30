@@ -6,7 +6,7 @@ require_relative 'notification'
 module Legion
   module TTY
     module Components
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class StatusBar
         def initialize
           @state = { model: nil, tokens: 0, cost: 0.0, session: 'default', thinking: false, plan_mode: false,
@@ -161,7 +161,6 @@ module Legion
           result
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

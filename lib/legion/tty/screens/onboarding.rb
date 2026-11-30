@@ -14,7 +14,7 @@ require_relative '../theme'
 module Legion
   module TTY
     module Screens
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class Onboarding < Base
         include Legion::Logging::Helper
 
@@ -44,7 +44,7 @@ module Legion
           @boot_log = BootLogger.new
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def activate
           @boot_log.log('onboarding', 'activate started')
           start_background_threads
@@ -63,9 +63,8 @@ module Legion
           @boot_log.log('onboarding', 'activate complete')
           build_onboarding_result(config, scan_data, github_data)
         end
-        # rubocop:enable Metrics/AbcSize
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def run_rain
           require 'tty-cursor'
           require 'tty-font'
@@ -83,7 +82,6 @@ module Legion
           sleep 5
           @output.print ::TTY::Cursor.clear_screen
         end
-        # rubocop:enable Metrics/AbcSize
 
         def run_intro
           # Collect background results that ran during the rain
@@ -282,7 +280,7 @@ module Legion
           sleep 1
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def build_summary(name:, scan_data:, github_data:)
           lines = ["Hello, #{name}!", '', "Here's what I found:"]
           lines.concat(bootstrap_summary_lines)
@@ -295,7 +293,6 @@ module Legion
           lines.concat(gaia_summary_lines)
           lines.join("\n")
         end
-        # rubocop:enable Metrics/AbcSize
 
         private
 
@@ -330,7 +327,7 @@ module Legion
           end
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def offer_missing_extensions(results)
           missing = results.select { |r| r[:installed].values.any?(false) }
           if missing.any?
@@ -346,7 +343,6 @@ module Legion
             typed_output('All connections established.')
           end
         end
-        # rubocop:enable Metrics/AbcSize
 
         def run_service_auth
           run_teams_auth if teams_detected? && teams_gem_loadable? && !teams_already_authenticated?
@@ -596,7 +592,7 @@ module Legion
           end
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def run_intro_with_github
           gh = @github_quick
           name = gh[:name] || gh[:username]
@@ -620,7 +616,6 @@ module Legion
 
           @output.puts
         end
-        # rubocop:enable Metrics/AbcSize
 
         def collect_kerberos_identity
           @boot_log.log('kerberos', 'collecting identity (2s timeout)')
@@ -633,7 +628,7 @@ module Legion
           end
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def run_intro_with_identity
           id = @kerberos_identity
           typed_output("I see you, #{id[:first_name]}.")
@@ -663,7 +658,6 @@ module Legion
           @output.puts
           @output.puts
         end
-        # rubocop:enable Metrics/AbcSize
 
         def ask_for_name
           if @kerberos_identity
@@ -673,7 +667,7 @@ module Legion
           end
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def identity_summary_lines
           return [] unless @kerberos_identity
 
@@ -687,7 +681,6 @@ module Legion
           lines << "  Email: #{id[:email]}" if id[:email]
           lines
         end
-        # rubocop:enable Metrics/AbcSize
 
         def scan_summary_lines(scan_data)
           return [] unless scan_data.is_a?(Hash)
@@ -780,7 +773,7 @@ module Legion
           ['', "Terraform: #{dotfiles_tf[:hosts].join(', ')}"]
         end
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
         def github_summary_lines(github_data)
           return [] unless github_data.is_a?(Hash)
 
@@ -813,9 +806,8 @@ module Legion
 
           lines
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity
         def format_tenure(tenure)
           return tenure.to_s unless tenure.is_a?(Hash)
 
@@ -828,7 +820,6 @@ module Legion
           parts << "#{d} day#{'s' if d != 1}" if d&.positive?
           parts.join(', ')
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity
 
         def typed_output(text, delay: TYPED_DELAY)
           text.chars.each do |char|
@@ -838,7 +829,7 @@ module Legion
           end
         end
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
         def log_scan_data(scan_data)
           services = scan_data[:services] || {}
           running = services.values.select { |s| s[:running] }.map { |s| s[:name] }
@@ -859,9 +850,8 @@ module Legion
           configs = scan_data[:configs] || []
           @boot_log.log('scanner', "config files: #{configs.join(', ').then { |s| s.empty? ? 'none' : s }}")
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def log_github_data(github_data)
           unless github_data.is_a?(Hash)
             @boot_log.log('github', 'no data returned')
@@ -887,9 +877,8 @@ module Legion
           log_github_repos(github_data)
           log_github_activity(github_data)
         end
-        # rubocop:enable Metrics/AbcSize
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def log_github_repos(github_data)
           public_repos = github_data[:public_repos] || []
           @boot_log.log('github', "public repos: #{public_repos.size}")
@@ -906,9 +895,8 @@ module Legion
           starred = github_data[:starred] || []
           @boot_log.log('github', "recently starred: #{starred.size}")
         end
-        # rubocop:enable Metrics/AbcSize
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def log_github_activity(github_data)
           prs = github_data[:recent_prs] || []
           @boot_log.log('github', "recent PRs: #{prs.size}")
@@ -928,7 +916,6 @@ module Legion
             @boot_log.log('github', "  [#{n[:reason]}] #{n[:repo]}: #{n[:title]}")
           end
         end
-        # rubocop:enable Metrics/AbcSize
 
         def drain_with_timeout(queue, timeout:)
           deadline = Time.now + timeout
@@ -961,7 +948,7 @@ module Legion
           false
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def legionio_running?
           pid_paths = [
             File.expand_path('~/.legionio/legion.pid'),
@@ -989,7 +976,6 @@ module Legion
           log.warn { "legionio_running? failed: #{e.message}" }
           false
         end
-        # rubocop:enable Metrics/AbcSize
 
         def start_legionio_daemon
           @boot_log.log('gaia', 'attempting to start legionio daemon')
@@ -1024,7 +1010,6 @@ module Legion
           24
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

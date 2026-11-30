@@ -18,7 +18,7 @@ module Legion
           failed: :error
         }.freeze
 
-        # rubocop:disable Metrics/ParameterLists
+        # rubocop:disable-next Metrics/ParameterLists
         def initialize(name:, args:, status: :running, duration: nil, result: nil, error: nil)
           @name     = name
           @args     = args
@@ -28,7 +28,6 @@ module Legion
           @error    = error
           @expanded = status == :failed
         end
-        # rubocop:enable Metrics/ParameterLists
 
         def expanded?
           @expanded

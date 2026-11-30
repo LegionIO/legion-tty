@@ -9,7 +9,7 @@ require_relative '../theme'
 module Legion
   module TTY
     module Screens
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class Config < Base
         include Legion::Logging::Helper
 
@@ -200,7 +200,6 @@ module Legion
           lines + Array.new([height - lines.size, 0].max, '')
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

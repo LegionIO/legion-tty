@@ -162,7 +162,7 @@ module Legion
             nil
           end
 
-          # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
+          # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
           def handle_info
             cfg = safe_config
             elapsed = Time.now - @session_start
@@ -214,7 +214,6 @@ module Legion
             @message_stream.add_message(role: :system, content: lines.join("\n"))
             :handled
           end
-          # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
 
           def handle_reset
             @message_stream.messages.clear

@@ -14,7 +14,7 @@ module Legion
 
           private
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_compact(input)
             keep = (input.split(nil, 2)[1] || '5').to_i.clamp(1, 50)
             msgs = @message_stream.messages
@@ -33,7 +33,6 @@ module Legion
             )
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_copy(_input)
             last_assistant = @message_stream.messages.reverse.find { |m| m[:role] == :assistant }
@@ -169,7 +168,7 @@ module Legion
             :handled
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_react(input)
             parts = input.split(nil, 3)
             if parts.size == 2
@@ -194,9 +193,8 @@ module Legion
             @message_stream.add_message(role: :system, content: "Reaction #{emoji} added.")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_tag(input)
             parts = input.split(nil, 3)
             if parts.size == 2
@@ -221,7 +219,6 @@ module Legion
             @message_stream.add_message(role: :system, content: "Tag '#{label}' added.")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_tags(input)
             label = input.split(nil, 2)[1]
@@ -315,7 +312,7 @@ module Legion
             end
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def show_all_tags
             tagged = @message_stream.messages.select { |m| m[:tags]&.any? }
             if tagged.empty?
@@ -328,7 +325,6 @@ module Legion
             lines = counts.sort.map { |tag, count| "  ##{tag} (#{count})" }
             @message_stream.add_message(role: :system, content: "Tags:\n#{lines.join("\n")}")
           end
-          # rubocop:enable Metrics/AbcSize
 
           def filter_messages_by_tag(label)
             results = @message_stream.messages.select { |m| m[:tags]&.include?(label) }
@@ -412,7 +408,7 @@ module Legion
             File.write(favorites_file, ::JSON.generate(favs))
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_fav(input)
             idx_str = input.split(nil, 2)[1]
             msg = if idx_str
@@ -438,9 +434,8 @@ module Legion
             @message_stream.add_message(role: :system, content: "Favorited: #{preview}")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_annotate(input)
             parts = input.split(nil, 3)
             if parts.size >= 3 && parts[1].match?(/\A\d+\z/)
@@ -468,7 +463,6 @@ module Legion
             @message_stream.add_message(role: :system, content: "Annotation added: #{text}")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_annotations(_input)
             annotated = @message_stream.messages.each_with_index.select { |m, _| m[:annotations]&.any? }
@@ -744,7 +738,7 @@ module Legion
             :handled
           end
 
-          # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+          # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
           def handle_split(input)
             parts = input.split(nil, 3)
             n_str = parts[1]
@@ -779,9 +773,8 @@ module Legion
             @message_stream.add_message(role: :system, content: "Split into #{new_msgs.size} messages.")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_swap(input)
             parts = input.split(nil, 3)
             a_str = parts[1]
@@ -808,7 +801,6 @@ module Legion
             @message_stream.add_message(role: :system, content: "Swapped messages #{a} and #{b}.")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
         end
       end
     end

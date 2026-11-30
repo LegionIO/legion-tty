@@ -6,7 +6,7 @@ require_relative '../theme'
 module Legion
   module TTY
     module Components
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class DigitalRain
         include Legion::Logging::Helper
 
@@ -64,7 +64,7 @@ module Legion
           render_grid(grid)
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def run(duration_seconds: 7, fps: 18, output: $stdout)
           require 'tty-cursor'
           cursor = ::TTY::Cursor
@@ -80,7 +80,6 @@ module Legion
         ensure
           output.print cursor.show
         end
-        # rubocop:enable Metrics/AbcSize
 
         def done?
           @frame >= @max_frames
@@ -139,7 +138,6 @@ module Legion
           Array.new(14) { chars.sample }
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

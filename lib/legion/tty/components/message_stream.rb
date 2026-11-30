@@ -7,7 +7,7 @@ require_relative '../theme'
 module Legion
   module TTY
     module Components
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class MessageStream
         include Legion::Logging::Helper
 
@@ -249,7 +249,6 @@ module Legion
           text.gsub(/\e\[[0-9;]*m/, '')
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

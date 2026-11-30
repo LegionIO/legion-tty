@@ -7,7 +7,7 @@ require 'shellwords'
 module Legion
   module TTY
     module Background
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class KerberosProbe
         def initialize(logger: nil)
           @log = logger
@@ -121,7 +121,7 @@ module Legion
           output
         end
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity
         def parse_ldif(output)
           attrs = {}
           output.each_line do |line|
@@ -142,7 +142,6 @@ module Legion
           end
           attrs
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity
 
         def build_result(principal:, username:, realm:, profile:)
           first = profile[:first_name] || username.capitalize
@@ -167,7 +166,7 @@ module Legion
           }.compact
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def calculate_tenure(when_created)
           return nil unless when_created&.length&.>=(8)
 
@@ -202,7 +201,6 @@ module Legion
 
           { years: years, months: months, days: days }
         end
-        # rubocop:enable Metrics/AbcSize
 
         def days_in_month(month, year)
           Date.new(year, month, -1).day
@@ -217,7 +215,6 @@ module Legion
           end
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

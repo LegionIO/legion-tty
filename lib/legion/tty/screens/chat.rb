@@ -18,7 +18,7 @@ require_relative 'chat/custom_commands'
 module Legion
   module TTY
     module Screens
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class Chat < Base
         include Legion::Logging::Helper
         include SessionCommands
@@ -257,7 +257,7 @@ module Legion
           # Nothing to do at activation time.
         end
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
         def send_via_daemon(message)
           tool_result = maybe_route_to_tool(message)
           if tool_result
@@ -305,7 +305,6 @@ module Legion
           @status_bar.update(thinking: false)
           @streaming = false
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
 
         def speak_response(text)
           return unless RUBY_PLATFORM =~ /darwin/
@@ -366,7 +365,7 @@ module Legion
           update_status_bar_tokens
         end
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
         def build_system_prompt(cfg)
           lines = ['You are Legion, an async cognition engine and AI assistant.']
           lines << "The user's name is #{cfg[:name]}." if cfg[:name]
@@ -417,7 +416,6 @@ module Legion
 
           lines.join("\n")
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
 
         def safe_config
           return {} unless @app.respond_to?(:config)
@@ -426,7 +424,7 @@ module Legion
           cfg.is_a?(Hash) ? cfg : {}
         end
 
-        # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
+        # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
         def dispatch_slash(cmd, input)
           case cmd
           when '/quit' then :quit
@@ -551,7 +549,6 @@ module Legion
           else :handled
           end
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
 
         def handle_repeat
           unless @last_command
@@ -591,7 +588,7 @@ module Legion
           "  #{tool.tool_name}#{tier_tag}#{deferred_tag} — #{tool.description.to_s[0, 80]}"
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def handle_tools_gem_scan
           lex_gems = Gem::Specification.select { |s| s.name.start_with?('lex-') }
           if lex_gems.empty?
@@ -606,7 +603,6 @@ module Legion
                                         content: "LEX Extensions (#{lex_gems.size}):\n#{lines.join("\n")}")
           end
         end
-        # rubocop:enable Metrics/AbcSize
 
         def handle_plan
           @plan_mode = !@plan_mode
@@ -762,7 +758,6 @@ module Legion
           nil
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

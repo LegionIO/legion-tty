@@ -157,7 +157,7 @@ module Legion
             @message_stream.add_message(role: :system, content: "Prompt '#{name}' loaded as system prompt.")
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def prompt_list
             disk_prompts = Dir.glob(File.join(prompt_dir, '*.txt')).map { |f| File.basename(f, '.txt') }.sort
 
@@ -174,7 +174,6 @@ module Legion
             @message_stream.add_message(role: :system,
                                         content: "Prompts (#{disk_prompts.size}):\n#{lines.join("\n")}")
           end
-          # rubocop:enable Metrics/AbcSize
 
           def prompt_delete(name)
             unless name
@@ -195,7 +194,7 @@ module Legion
             File.expand_path('~/.legionio/snippets')
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def snippet_save(name)
             unless name
               @message_stream.add_message(role: :system, content: 'Usage: /snippet save <name>')
@@ -215,7 +214,6 @@ module Legion
             @snippets[name] = last_assistant[:content].to_s
             @message_stream.add_message(role: :system, content: "Snippet '#{name}' saved.")
           end
-          # rubocop:enable Metrics/AbcSize
 
           def snippet_load(name)
             unless name
@@ -239,7 +237,7 @@ module Legion
             @message_stream.add_message(role: :system, content: "Snippet '#{name}' inserted.")
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def snippet_list
             disk_snippets = Dir.glob(File.join(snippet_dir, '*.txt')).map { |f| File.basename(f, '.txt') }
             all_names = (@snippets.keys + disk_snippets).uniq.sort
@@ -258,7 +256,6 @@ module Legion
             end
             @message_stream.add_message(role: :system, content: "Snippets (#{all_names.size}):\n#{lines.join("\n")}")
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_macro(input)
             parts = input.split(nil, 3)
@@ -373,7 +370,7 @@ module Legion
             end
           end
 
-          # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+          # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
           def handle_chain(input)
             args = input.split(nil, 2)[1]
             unless args
@@ -407,7 +404,6 @@ module Legion
             )
             :handled
           end
-          # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
           def handle_prefix(input)
             arg = input.split(nil, 2)[1]
