@@ -11,7 +11,7 @@ module Legion
     module DaemonClient
       SUCCESS_CODES = [200, 201, 202].freeze
 
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class << self
         include Legion::Logging::Helper
 
@@ -189,7 +189,6 @@ module Legion
           nil
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

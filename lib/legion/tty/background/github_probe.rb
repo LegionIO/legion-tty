@@ -8,7 +8,7 @@ require 'legion/logging'
 module Legion
   module TTY
     module Background
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class GitHubProbe
         include Legion::Logging::Helper
 
@@ -20,7 +20,7 @@ module Legion
           @token = token || resolve_token
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def run_quick_async(queue)
           Thread.new do
             unless @token
@@ -40,9 +40,8 @@ module Legion
             queue.push({ type: :github_quick_error, error: e.message })
           end
         end
-        # rubocop:enable Metrics/AbcSize
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def run_async(queue, remotes: [], quick_profile: nil)
           Thread.new do
             @boot_log&.log('github', "probing with #{remotes.size} remotes: #{remotes.first(5).inspect}")
@@ -62,13 +61,12 @@ module Legion
             queue.push({ type: :github_error, error: e.message })
           end
         end
-        # rubocop:enable Metrics/AbcSize
 
         private
 
         # --- Quick profile: just /user + commit count (runs during rain) ---
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def fetch_quick_profile
           user_data = api_get('/user')
           return nil unless user_data.is_a?(Hash) && user_data['login']
@@ -94,7 +92,6 @@ module Legion
             commits_this_month: commits_month
           }
         end
-        # rubocop:enable Metrics/AbcSize
 
         def count_commits(username, since:)
           query = URI.encode_www_form_component("author:#{username} committer-date:>#{since}")
@@ -114,7 +111,7 @@ module Legion
 
         # --- Authenticated path: GET /user tells us who we are ---
 
-        # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+        # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
         def build_authenticated_result(remotes, quick_profile: nil)
           if quick_profile
             username = quick_profile[:username]
@@ -151,7 +148,6 @@ module Legion
             starred: starred
           }
         end
-        # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
         def extract_profile(data)
           {
@@ -183,7 +179,7 @@ module Legion
           data.map { |r| extract_repo(r) }
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def fetch_recent_prs(username, limit: 10)
           query = URI.encode_www_form_component("author:#{username} type:pr sort:updated")
           data = api_get("/search/issues?q=#{query}&per_page=#{limit}")
@@ -202,7 +198,6 @@ module Legion
             }
           end
         end
-        # rubocop:enable Metrics/AbcSize
 
         def fetch_notifications(limit: 10)
           data = api_get("/notifications?per_page=#{limit}")
@@ -369,7 +364,6 @@ module Legion
           request
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

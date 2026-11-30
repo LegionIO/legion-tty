@@ -7,7 +7,7 @@ require_relative '../theme'
 module Legion
   module TTY
     module Screens
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class Dashboard < Base
         include Legion::Logging::Helper
 
@@ -320,7 +320,6 @@ module Legion
           []
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

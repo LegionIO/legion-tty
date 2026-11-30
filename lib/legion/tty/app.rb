@@ -11,7 +11,7 @@ require_relative 'screens/chat'
 
 module Legion
   module TTY
-    # rubocop:disable Metrics/ClassLength
+    # rubocop:disable-next Metrics/ClassLength
     class App
       include Legion::Logging::Helper
 
@@ -87,7 +87,7 @@ module Legion
       end
 
       # Public: called by screens (e.g., Chat during LLM streaming) to force a re-render
-      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+      # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity
       def render_frame
         width = terminal_width
         height = terminal_height
@@ -116,7 +116,6 @@ module Legion
       rescue StandardError => e
         log.warn { "render_frame failed: #{e.message}" }
       end
-      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity
 
       # Temporarily exit raw mode for blocking prompts (TTY::Prompt, etc.)
       def with_cooked_mode(&)
@@ -160,7 +159,7 @@ module Legion
 
       # --- Event Loop ---
 
-      # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+      # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
       def run_loop
         require 'io/console'
 
@@ -194,7 +193,6 @@ module Legion
         $stdout.print DISABLE_ALT_SCREEN
         shutdown
       end
-      # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
       def needs_refresh?
         active = @screen_manager.active_screen
@@ -221,7 +219,7 @@ module Legion
 
       # --- Key Dispatch ---
 
-      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity
+      # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity
       def dispatch_key(key)
         if key == :ctrl_c
           @running = false
@@ -253,7 +251,6 @@ module Legion
           dispatch_to_screen(active, key)
         end
       end
-      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity
 
       def dispatch_to_input_screen(screen, key)
         result = @input_bar.handle_key(key)
@@ -364,7 +361,7 @@ module Legion
 
       # --- Rendering ---
 
-      # rubocop:disable Metrics/AbcSize
+      # rubocop:disable-next Metrics/AbcSize
       def composite_overlay(lines, width, height)
         require 'tty-box'
         text = @screen_manager.overlay.to_s
@@ -392,7 +389,6 @@ module Legion
         log.warn { "composite_overlay failed: #{e.message}" }
         lines
       end
-      # rubocop:enable Metrics/AbcSize
 
       def write_differential(lines, width)
         lines.each_with_index do |line, row|
@@ -470,7 +466,7 @@ module Legion
         @llm_chat = nil
       end
 
-      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+      # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
       def rescan_environment
         identity_path = File.join(@config_dir, 'identity.json')
         return unless File.exist?(identity_path)
@@ -493,9 +489,8 @@ module Legion
           nil
         end
       end
-      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
-      # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+      # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
       def boot_legion_subsystems
         require 'legion/logging'
         Legion::Logging.setup(log_level: 'error', level: 'error', trace: false)
@@ -529,7 +524,6 @@ module Legion
         log.debug { "legion subsystem load failed: #{e.message}" }
         nil
       end
-      # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
       def settings_search_path
         [
@@ -561,7 +555,7 @@ module Legion
         cfg.is_a?(Hash) ? cfg : {}
       end
 
-      # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
+      # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
       def save_identity(data)
         identity = {
           name: data[:name],
@@ -612,7 +606,6 @@ module Legion
 
         File.write(File.join(@config_dir, 'identity.json'), ::JSON.generate(identity))
       end
-      # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength, Metrics/PerceivedComplexity
 
       def load_credentials
         path = File.join(@config_dir, 'credentials.json')
@@ -649,6 +642,5 @@ module Legion
         end
       end
     end
-    # rubocop:enable Metrics/ClassLength
   end
 end

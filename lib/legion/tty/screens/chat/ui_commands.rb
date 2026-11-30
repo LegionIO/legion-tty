@@ -141,7 +141,7 @@ module Legion
             :handled
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_context
             cfg = safe_config
             model_info = @llm_chat.respond_to?(:model) ? @llm_chat.model.to_s : (cfg[:provider] || 'none')
@@ -165,7 +165,6 @@ module Legion
             @message_stream.add_message(role: :system, content: lines.join("\n"))
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
           def append_auto_inject_skills(lines)
             return unless defined?(Legion::LLM::Skills::Registry)
@@ -377,7 +376,7 @@ module Legion
             :handled
           end
 
-          # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+          # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
           def handle_scroll(input)
             arg = input.split(nil, 2)[1]
             unless arg
@@ -412,7 +411,6 @@ module Legion
             end
             :handled
           end
-          # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
           def handle_goto(input)
             n_str = input.split(nil, 2)[1]
@@ -599,7 +597,7 @@ module Legion
             :handled
           end
 
-          # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+          # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
           def handle_summary
             msgs = @message_stream.messages
             elapsed = Time.now - @session_start
@@ -632,7 +630,6 @@ module Legion
             @message_stream.add_message(role: :system, content: lines.join("\n"))
             :handled
           end
-          # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
           def handle_pipe(input)
             cmd = input.split(nil, 2)[1]
@@ -667,7 +664,7 @@ module Legion
             raise "command failed: #{e.message}"
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_ls(input)
             path = File.expand_path(input.split(nil, 2)[1]&.strip || '.')
             entries = Dir.entries(path).sort.reject { |e| ['.', '..'].include?(e) }
@@ -679,7 +676,6 @@ module Legion
             @message_stream.add_message(role: :system, content: "ls: #{e.message}")
             :handled
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_pwd
             @message_stream.add_message(role: :system, content: Dir.pwd)
@@ -806,7 +802,7 @@ module Legion
             end
           end
 
-          # rubocop:disable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
+          # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
           def handle_status
             autosave_val = @autosave_enabled ? "on (every #{@autosave_interval}s)" : 'off'
             filter_val   = @message_stream.filter ? @message_stream.filter[:type].to_s : 'none'
@@ -836,7 +832,6 @@ module Legion
             @message_stream.add_message(role: :system, content: lines.join("\n"))
             :handled
           end
-          # rubocop:enable Metrics/AbcSize, Metrics/MethodLength, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
 
           def handle_prefs(input)
             parts = input.split(nil, 3)
@@ -999,7 +994,7 @@ module Legion
             :handled
           end
 
-          # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+          # rubocop:disable-next Metrics/AbcSize, Metrics/MethodLength
           def handle_tool(input)
             rest = input.split(nil, 2)[1]&.strip
             unless rest && !rest.empty?
@@ -1031,7 +1026,6 @@ module Legion
             @message_stream.add_message(role: :system, content: content)
             :handled
           end
-          # rubocop:enable Metrics/AbcSize, Metrics/MethodLength
 
           def parse_tool_args(str)
             return {} unless str && !str.strip.empty?
@@ -1215,7 +1209,7 @@ module Legion
             @message_stream.add_message(role: :system, content: "Apollo status error: #{e.message}")
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_apollo_query(text)
             if text.nil? || text.strip.empty?
               @message_stream.add_message(role: :system, content: 'Usage: /apollo query <text>')
@@ -1235,9 +1229,8 @@ module Legion
             log.debug { "handle_apollo_query failed: #{e.message}" }
             @message_stream.add_message(role: :system, content: "Apollo query error: #{e.message}")
           end
-          # rubocop:enable Metrics/AbcSize
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_apollo_ingest(text)
             if text.nil? || text.strip.empty?
               @message_stream.add_message(role: :system, content: 'Usage: /apollo ingest <text>')
@@ -1258,9 +1251,8 @@ module Legion
             log.debug { "handle_apollo_ingest failed: #{e.message}" }
             @message_stream.add_message(role: :system, content: "Apollo ingest error: #{e.message}")
           end
-          # rubocop:enable Metrics/AbcSize
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_apollo_graph(input)
             if input.nil? || input.strip.empty?
               @message_stream.add_message(role: :system, content: 'Usage: /apollo graph <entity_id>')
@@ -1286,7 +1278,6 @@ module Legion
             log.debug { "handle_apollo_graph failed: #{e.message}" }
             @message_stream.add_message(role: :system, content: "Apollo graph error: #{e.message}")
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_apollo_autoingest
             @apollo_autoingest = !@apollo_autoingest
@@ -1310,7 +1301,7 @@ module Legion
             nodes.first(20).map { |n| "  [#{n[:id]}] #{n[:label] || n[:content].to_s[0, 60]}" }.join("\n")
           end
 
-          # rubocop:disable Metrics/AbcSize
+          # rubocop:disable-next Metrics/AbcSize
           def handle_gaia_status
             unless defined?(Legion::Gaia::NotificationGate) &&
                    Legion::Gaia::NotificationGate.respond_to?(:instance)
@@ -1338,7 +1329,6 @@ module Legion
             log.debug { "handle_gaia_status failed: #{e.message}" }
             @message_stream.add_message(role: :system, content: "Gaia status error: #{e.message}")
           end
-          # rubocop:enable Metrics/AbcSize
 
           def handle_gaia_presence(status)
             if status.nil? || status.strip.empty?

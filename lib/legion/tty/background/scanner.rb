@@ -7,7 +7,7 @@ require 'legion/logging'
 module Legion
   module TTY
     module Background
-      # rubocop:disable Metrics/ClassLength
+      # rubocop:disable-next Metrics/ClassLength
       class Scanner
         include Legion::Logging::Helper
 
@@ -97,7 +97,7 @@ module Legion
           false
         end
 
-        # rubocop:disable Metrics/AbcSize
+        # rubocop:disable-next Metrics/AbcSize
         def collect_repos(base, depth = 0)
           return [] unless File.directory?(base)
           return [build_repo_entry(base)] if File.directory?(File.join(base, '.git'))
@@ -116,7 +116,6 @@ module Legion
           log.debug { "collect_repos failed: #{e.message}" }
           []
         end
-        # rubocop:enable Metrics/AbcSize
 
         def build_repo_entry(path)
           { path: path, name: File.basename(path), remote: git_remote(path),
@@ -217,7 +216,6 @@ module Legion
           nil
         end
       end
-      # rubocop:enable Metrics/ClassLength
     end
   end
 end

@@ -81,7 +81,7 @@ module Legion
           @current_theme || :purple
         end
 
-        # rubocop:disable Naming/PredicateMethod
+        # rubocop:disable-next Naming/PredicateMethod
         def switch(name)
           name = name.to_sym
           return false unless THEMES.key?(name)
@@ -89,7 +89,6 @@ module Legion
           @current_theme = name
           true
         end
-        # rubocop:enable Naming/PredicateMethod
 
         def available_themes
           THEMES.keys

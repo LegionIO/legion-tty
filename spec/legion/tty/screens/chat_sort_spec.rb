@@ -149,7 +149,7 @@ RSpec.describe Legion::TTY::Screens::Chat, '/sort command' do
 
     it 'does not modify the actual message order' do
       original_non_system = chat.message_stream.messages.reject { |m| m[:role] == :system }
-                                                        .map { |m| m[:content] }.dup
+                                .map { |m| m[:content] }.dup
       chat.handle_slash_command('/sort role')
       non_system = chat.message_stream.messages.reject { |m| m[:role] == :system }
       expect(non_system.map { |m| m[:content] }).to eq(original_non_system)
