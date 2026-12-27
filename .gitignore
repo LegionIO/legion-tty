@@ -8,3 +8,4 @@ Gemfile.lock
 *.db
 .worktrees/
 docs/
+.claude/
