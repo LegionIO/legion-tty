@@ -279,7 +279,8 @@ module Legion
           result = Legion::TTY::DaemonClient.inference(
             messages: messages,
             tools: build_tool_schemas,
-            model: @preferred_model
+            model: @preferred_model,
+            provider: @preferred_provider
           )
 
           case result[:status]

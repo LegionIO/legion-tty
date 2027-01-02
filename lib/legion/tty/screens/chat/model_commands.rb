@@ -21,12 +21,15 @@ module Legion
             :handled
           end
 
-          def switch_model(name)
+          def switch_model(name, provider: nil)
             @preferred_model = name
-            @status_bar.update(model: name)
-            @token_tracker.update_model(name)
-            @message_stream.add_message(role: :system,
-                                        content: "Model preference set to: #{name} (applied on next daemon request)")
+            @preferred_provider = provider
+            @status_bar.update(model: name || provider)
+            @token_tracker.update_model(name) if name
+            preference = name || "dynamic (#{provider})"
+            @message_stream.add_message(
+              role: :system, content: "Model preference set to: #{preference} (applied on next daemon request)"
+            )
           rescue StandardError => e
             log.warn { "switch_model failed: #{e.message}" }
             @message_stream.add_message(role: :system, content: "Failed to switch model: #{e.message}")
@@ -36,23 +39,11 @@ module Legion
             switch_model(name)
           end
 
-          def try_provider_switch(name)
-            return nil unless defined?(Legion::LLM)
-
-            providers = Legion::LLM.settings[:providers]
-            return nil unless providers.is_a?(Hash) && providers.key?(name.to_sym)
-
-            Legion::LLM.chat(provider: name)
-          rescue StandardError => e
-            log.warn { "try_provider_switch failed: #{e.message}" }
-            nil
-          end
-
           def open_model_picker
-            require_relative '../components/model_picker'
-            picker = Components::ModelPicker.new(
-              current_provider: safe_config[:provider],
-              current_model: @llm_chat.respond_to?(:model) ? @llm_chat.model.to_s : nil
+            require 'legion/tty/components/model_picker'
+            picker = Legion::TTY::Components::ModelPicker.new(
+              current_provider: @preferred_provider || safe_config[:provider],
+              current_model: @preferred_model
             )
             selection = nil
             @app.with_cooked_mode do
@@ -60,7 +51,7 @@ module Legion
             end
             return unless selection
 
-            switch_model(selection[:provider])
+            switch_model(selection[:model], provider: selection[:provider])
           end
 
           def show_current_model
