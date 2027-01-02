@@ -65,49 +65,53 @@ RSpec.describe Legion::TTY::Background::LlmProbe do
   end
 
   describe '#ping_provider' do
-    let(:config) { { default_model: 'claude-3-haiku' } }
-
-    def stub_legion_llm_success
-      llm_mod = Module.new { def self.ask(**_kwargs); end }
-      allow(llm_mod).to receive(:ask).and_return({ status: :done, response: 'pong' })
-      stub_const('Legion::LLM', llm_mod)
+    before do
+      stub_const('Legion::LLM', Module.new do
+        def self.chat(**); end
+        def self.settings; end
+      end)
+      stub_const('Legion::LLM::Errors::NoLaneAvailable', Class.new(StandardError))
+      allow(Legion::LLM).to receive(:chat).and_return(double('response', routing: { model: 'selected-model' }))
     end
 
-    def stub_legion_llm_error(message)
-      err = message
-      llm_mod = Module.new { def self.ask(**_kwargs); end }
-      allow(llm_mod).to receive(:ask).and_raise(StandardError, err)
-      stub_const('Legion::LLM', llm_mod)
-    end
-
-    it 'returns :ok status when Legion::LLM.ask succeeds' do
-      stub_legion_llm_success
-      result = probe.send(:ping_provider, :claude, config)
+    it 'reports the model selected by canonical routing' do
+      result = probe.send(:ping_provider, :claude)
       expect(result[:status]).to eq(:ok)
       expect(result[:name]).to eq(:claude)
+      expect(result[:model]).to eq('selected-model')
     end
 
-    it 'passes provider and model to Legion::LLM.ask' do
-      stub_legion_llm_success
-      probe.send(:ping_provider, :claude, config)
-      expect(Legion::LLM).to have_received(:ask).with(
-        message: 'Respond with only: pong',
-        model: 'claude-3-haiku',
+    it 'passes only the diagnostic provider constraint to public canonical chat' do
+      probe.send(:ping_provider, :claude)
+      expect(Legion::LLM).to have_received(:chat).with(
+        messages: [{ role: 'user', content: 'Respond with only: pong' }],
         provider: :claude
       )
     end
 
-    it 'returns :configured status when Legion::LLM.ask raises' do
-      stub_legion_llm_error('unknown provider')
-      result = probe.send(:ping_provider, :foundry, config)
+    it 'returns :configured without another send when canonical routing has no lane' do
+      allow(Legion::LLM).to receive(:chat).and_raise(Legion::LLM::Errors::NoLaneAvailable, 'no lane available')
+      result = probe.send(:ping_provider, :foundry)
       expect(result[:status]).to eq(:configured)
-      expect(result[:error]).to eq('unknown provider')
+      expect(result[:model]).to be_nil
+      expect(result[:error]).to eq('no lane available')
+      expect(Legion::LLM).to have_received(:chat).once
     end
 
     it 'includes latency_ms in all outcomes' do
-      stub_legion_llm_error('err')
-      result = probe.send(:ping_provider, :xai, config)
+      allow(Legion::LLM).to receive(:chat).and_raise(StandardError, 'err')
+      result = probe.send(:ping_provider, :xai)
       expect(result).to have_key(:latency_ms)
+    end
+
+    it 'ignores a configured default model when probing enabled providers' do
+      allow(Legion::LLM).to receive(:settings).and_return(
+        providers: { claude: { enabled: true, default_model: 'unsolicited-model' } }
+      )
+      probe.send(:collect_provider_results)
+      expect(Legion::LLM).to have_received(:chat).with(
+        messages: [{ role: 'user', content: 'Respond with only: pong' }], provider: :claude
+      )
     end
   end
 end

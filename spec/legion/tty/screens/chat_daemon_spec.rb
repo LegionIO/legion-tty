@@ -82,6 +82,21 @@ RSpec.describe Legion::TTY::Screens::Chat do
         screen.send(:send_to_llm, 'hello')
       end
 
+      it 'leaves model and provider unconstrained without an explicit selection' do
+        screen.send(:send_to_llm, 'hello')
+        expect(Legion::TTY::DaemonClient).to have_received(:inference).with(
+          messages: Array, tools: Array, model: nil, provider: nil
+        )
+      end
+
+      it 'preserves a literal model explicitly requested with /model' do
+        screen.handle_slash_command('/model user-selected-model')
+        screen.send(:send_to_llm, 'hello')
+        expect(Legion::TTY::DaemonClient).to have_received(:inference).with(
+          messages: Array, tools: Array, model: 'user-selected-model', provider: nil
+        )
+      end
+
       it 'streams the response content' do
         screen.send(:send_to_llm, 'hello')
         expect(screen.message_stream).to have_received(:append_streaming).with('Hello from daemon!')
@@ -111,6 +126,26 @@ RSpec.describe Legion::TTY::Screens::Chat do
       it 'does not use @llm_chat directly' do
         expect(screen.instance_variable_get(:@llm_chat)).to be_nil
         screen.send(:send_to_llm, 'hello')
+      end
+    end
+
+    context 'when canonical routing reports no lane' do
+      before do
+        allow(Legion::TTY::DaemonClient).to receive(:available?).and_return(true)
+        allow(Legion::TTY::DaemonClient).to receive(:inference).and_return(
+          status: :error, error: { message: 'no lane available' }
+        )
+        allow(screen.message_stream).to receive(:append_streaming)
+      end
+
+      it 'shows the error after exactly one send without invoking another client' do
+        local_chat = double('local_chat')
+        screen.instance_variable_set(:@llm_chat, local_chat)
+        expect(local_chat).not_to receive(:ask)
+        expect(Legion::TTY::DaemonClient).not_to receive(:chat)
+        screen.send(:send_to_llm, 'hello')
+        expect(Legion::TTY::DaemonClient).to have_received(:inference).once
+        expect(screen.message_stream).to have_received(:append_streaming).with("\n[Daemon error: no lane available]")
       end
     end
 

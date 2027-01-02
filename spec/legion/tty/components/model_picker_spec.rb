@@ -57,10 +57,10 @@ RSpec.describe Legion::TTY::Components::ModelPicker do
         expect(providers).not_to include('gemini')
       end
 
-      it 'includes the default_model for each provider' do
+      it 'leaves the model dynamic even when a provider configures a default' do
         models = picker.available_models
         claude_entry = models.find { |m| m[:provider] == 'claude' }
-        expect(claude_entry[:model]).to eq('claude-3-opus')
+        expect(claude_entry[:model]).to be_nil
       end
 
       it 'marks the current provider' do
@@ -73,7 +73,7 @@ RSpec.describe Legion::TTY::Components::ModelPicker do
         expect(openai_entry[:current]).to be false
       end
 
-      it 'falls back to provider name when no default_model' do
+      it 'leaves the model dynamic when no default_model exists' do
         settings_no_model = {
           providers: {
             myservice: { enabled: true }
@@ -82,7 +82,14 @@ RSpec.describe Legion::TTY::Components::ModelPicker do
         allow(Legion::LLM).to receive(:settings).and_return(settings_no_model)
         models = picker.available_models
         entry = models.find { |m| m[:provider] == 'myservice' }
-        expect(entry[:model]).to eq('myservice')
+        expect(entry[:model]).to be_nil
+      end
+
+      it 'preserves only an explicit current model preference for the current provider' do
+        current_picker = described_class.new(current_provider: 'claude', current_model: 'user-selected-model')
+        models = current_picker.available_models
+        expect(models.find { |m| m[:provider] == 'claude' }[:model]).to eq('user-selected-model')
+        expect(models.find { |m| m[:provider] == 'openai' }[:model]).to be_nil
       end
     end
 

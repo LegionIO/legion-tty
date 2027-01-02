@@ -23,8 +23,8 @@ module Legion
           providers.each do |name, config|
             next unless config.is_a?(Hash) && config[:enabled]
 
-            model = config[:default_model] || name.to_s
             current = (name.to_s == @current_provider.to_s)
+            model = current ? @current_model : nil
             models << { provider: name.to_s, model: model, current: current }
           end
           models
@@ -38,7 +38,7 @@ module Legion
           prompt = ::TTY::Prompt.new(output: output)
           choices = models.map do |m|
             indicator = m[:current] ? ' (current)' : ''
-            { name: "#{m[:provider]} / #{m[:model]}#{indicator}", value: m }
+            { name: "#{m[:provider]} / #{m[:model] || 'dynamic'}#{indicator}", value: m }
           end
           prompt.select('Select model:', choices, per_page: 10)
         rescue ::TTY::Reader::InputInterrupt, Interrupt => e

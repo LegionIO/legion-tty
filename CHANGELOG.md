@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.7] - 2027-01-02
+
+### Fixed
+- Provider diagnostics let canonical routing select the model instead of pinning a configured default, and report the selected model without retrying another inference path on failure.
+- Model picker selections preserve the chosen provider and explicit model preference, leaving model selection dynamic instead of using configured defaults or provider names as models.
+
 ## [0.5.6] - 2026-07-02
 
 ### Changed

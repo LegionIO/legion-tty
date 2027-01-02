@@ -69,22 +69,21 @@ module Legion
           providers.filter_map do |name, config|
             next unless config[:enabled]
 
-            result = ping_provider(name, config)
+            result = ping_provider(name)
             @boot_log&.log('llm_probe', "#{name}: #{result[:status]} (#{result[:latency_ms]}ms)")
             result
           end
         end
 
-        def ping_provider(name, config)
-          model = config[:default_model]
+        def ping_provider(name)
           start_time = Time.now
-          Legion::LLM.ask(message: PROBE_PROMPT, model: model, provider: name)
+          response = Legion::LLM.chat(messages: [{ role: 'user', content: PROBE_PROMPT }], provider: name)
           latency = ((Time.now - start_time) * 1000).round
-          { name: name, model: model, status: :ok, latency_ms: latency }
+          { name: name, model: response.routing[:model], status: :ok, latency_ms: latency }
         rescue StandardError => e
           latency = ((Time.now - start_time) * 1000).round
-          log.debug { "ping_provider #{name} failed: #{e.message}" }
-          { name: name, model: model, status: :configured, latency_ms: latency, error: e.message }
+          handle_exception(e, level: :warn, operation: :ping_provider, provider: name)
+          { name: name, model: nil, status: :configured, latency_ms: latency, error: e.message }
         end
       end
     end

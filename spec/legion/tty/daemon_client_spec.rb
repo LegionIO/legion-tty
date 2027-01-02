@@ -73,6 +73,41 @@ RSpec.describe Legion::TTY::DaemonClient do
     end
   end
 
+  describe '.inference' do
+    let(:messages) { [{ role: 'user', content: 'hello' }] }
+    let(:response) { instance_double(Net::HTTPResponse, code: '200', body: Legion::JSON.dump({ data: { content: 'hello' } })) }
+    let(:http) { double('http', request: response) }
+
+    before { allow(Net::HTTP).to receive(:start).and_yield(http) }
+
+    it 'sends unconstrained requests to the canonical endpoint without a model or provider' do
+      expect(http).to receive(:request) do |request|
+        expect(request.path).to eq('/api/llm/inference')
+        expect(Legion::JSON.load(request.body)).to eq(messages: messages, tools: [])
+        response
+      end
+      expect(described_class.inference(messages: messages)[:status]).to eq(:ok)
+    end
+
+    it 'forwards explicit model and provider constraints unchanged' do
+      expect(http).to receive(:request) do |request|
+        expect(Legion::JSON.load(request.body)).to include(model: 'selected-model', provider: 'selected-provider')
+        response
+      end
+      described_class.inference(messages: messages, model: 'selected-model', provider: 'selected-provider')
+    end
+
+    it 'returns a no-lane error after exactly one HTTP request' do
+      allow(response).to receive_messages(
+        code: '503', body: Legion::JSON.dump({ error: { code: 'no_lane_available', message: 'no lane available' } })
+      )
+      result = described_class.inference(messages: messages)
+      expect(result).to eq(status: :error, error: { message: 'no lane available' })
+      expect(http).to have_received(:request).once
+      expect(Net::HTTP).to have_received(:start).once
+    end
+  end
+
   describe '.run_tool' do
     let(:ok_response) do
       instance_double(Net::HTTPResponse,

@@ -2,7 +2,7 @@
 
 Rich terminal UI for the LegionIO async cognition engine.
 
-**Version**: 0.4.42
+**Version**: 0.5.7
 
 Think Claude Code meets Codex CLI, but for LegionIO: onboarding wizard with identity detection, streaming AI chat shell with 115 slash commands, operational dashboard, extensions browser, config editor, and session persistence - all rendered with the [tty-ruby](https://ttytoolkit.org/) gem ecosystem.
 
@@ -15,7 +15,7 @@ Think Claude Code meets Codex CLI, but for LegionIO: onboarding wizard with iden
 - **Extensions browser** - Browse installed LEX gems by category with detail view and homepage opener ('o' key)
 - **Config viewer/editor** - View and edit `~/.legionio/settings/*.json` with vault:// masking and JSON validation
 - **Command palette** - Fuzzy-search overlay for all commands, screens, and sessions (Ctrl+K or `/palette`)
-- **Model picker** - Switch LLM providers interactively
+- **Model picker** - Select a provider interactively while keeping model selection dynamic; `/model <name>` applies an explicit model preference
 - **Session management** - Auto-save on quit, `/save`, `/load`, `/sessions`, `/rename`, session picker (Ctrl+S)
 - **Token tracking** - Per-model pricing for 9 models across 8 providers via `/cost`
 - **Plan mode** - Bookmark messages without sending to LLM (`/plan`)
@@ -33,7 +33,7 @@ Think Claude Code meets Codex CLI, but for LegionIO: onboarding wizard with iden
 - **Input history** - Up/down arrow to navigate previous inputs, `/history` to view
 - **Progress panel** - Visual progress bars for long operations
 - **Animated spinner** - Status bar spinner during LLM thinking
-- **Daemon routing** - Routes through LegionIO daemon when available, falls back to direct
+- **Daemon routing** - Chat requests use the LegionIO daemon's canonical inference API with SSoT model selection; unavailable routing is reported without an alternate inference send
 - **Second-run flow** - Skips onboarding, re-scans environment, drops into chat
 - **Session chaining** - `/chain` sends pipe-separated prompts sequentially; `/info` shows full session state
 - **Scroll navigation** - `/scroll`, `/top`, `/bottom`, `/head`, `/tail` for precise history navigation

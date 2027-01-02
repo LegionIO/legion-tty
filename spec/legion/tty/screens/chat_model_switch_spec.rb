@@ -52,4 +52,36 @@ RSpec.describe Legion::TTY::Screens::Chat, 'model switching' do
       expect(chat.message_stream.messages.last[:content]).to include('claude-opus-4')
     end
   end
+
+  describe '#open_model_picker' do
+    let(:chat) { described_class.new(app, output: output, input_bar: input_bar) }
+    let(:selection) { { provider: 'selected-provider', model: nil } }
+    let(:picker) { instance_double(Legion::TTY::Components::ModelPicker, select_with_prompt: selection) }
+
+    before do
+      require 'legion/tty/components/model_picker'
+      allow(Legion::TTY::Components::ModelPicker).to receive(:new).and_return(picker)
+      allow(app).to receive(:with_cooked_mode).and_yield
+    end
+
+    it 'preserves a selected provider without inventing a model' do
+      chat.send(:open_model_picker)
+      expect(chat.instance_variable_get(:@preferred_model)).to be_nil
+      expect(chat.instance_variable_get(:@preferred_provider)).to eq('selected-provider')
+    end
+
+    it 'preserves an explicitly selected model and provider' do
+      selection[:model] = 'user-selected-model'
+      chat.send(:open_model_picker)
+      expect(chat.instance_variable_get(:@preferred_model)).to eq('user-selected-model')
+      expect(chat.instance_variable_get(:@preferred_provider)).to eq('selected-provider')
+    end
+
+    it 'clears a provider filter when a new literal model is entered' do
+      chat.send(:open_model_picker)
+      chat.handle_slash_command('/model another-model')
+      expect(chat.instance_variable_get(:@preferred_model)).to eq('another-model')
+      expect(chat.instance_variable_get(:@preferred_provider)).to be_nil
+    end
+  end
 end
